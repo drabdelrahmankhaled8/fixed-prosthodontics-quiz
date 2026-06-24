@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Prosthodontics Quiz - بنك أسئلة التركيبات الثابتة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --dark-card-2: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --border: #334155;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            --gradient-2: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+
+        /* Glass morphism card */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 32px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--dark-card-2);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 100px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            border-radius: 100px;
+        }
+
+        /* Timer */
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--dark-card-2);
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--border);
+        }
+
+        .timer i {
+            color: var(--accent);
+        }
+
+        .timer.warning {
+            animation: pulse-warning 1s infinite;
+            border-color: var(--warning);
+        }
+
+        @keyframes pulse-warning {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Question card */
+        .question-card {
+            padding: 32px;
+            margin-bottom: 24px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .question-category {
+            font-size: 0.75rem;
+            color: var(--primary-light);
+            background: rgba(99, 102, 241, 0.15);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        .question-type {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            background: var(--dark-card-2);
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 28px;
+            padding-right: 8px;
+        }
+
+        /* Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--dark-card-2);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .option:hover:not(.selected):not(.correct):not(.wrong) {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: var(--primary-light);
+            transform: translateX(-4px);
+        }
+
+        .option:hover:not(.selected):not(.correct):not(.wrong)::before {
+            opacity: 1;
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background: var(--dark);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+            border: 2px solid var(--border);
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .option-icon {
+            font-size: 1.3rem;
+            opacity: 0;
+            transition: all 0.3s;
+            transform: scale(0);
+        }
+
+        /* Selected state */
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            box-shadow: 0 0 0 1px var(--primary), 0 0 15px rgba(99, 102, 241, 0.15);
+        }
+
+        .option.selected .option-letter {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+        }
+
+        .option.selected .option-text {
+            color: #c7d2fe;
+        }
+
+        .option.selected .option-icon {
+            opacity: 1;
+            transform: scale(1);
+            color: var(--primary-light);
+        }
+
+        /* Correct answer */
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.15);
+            animation: correctPulse 0.6s ease;
+            box-shadow: 0 0 0 1px var(--success), 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .option.correct .option-text {
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .option.correct .option-icon {
+            opacity: 1;
+            transform: scale(1);
+            color: var(--success);
+            font-size: 1.4rem;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Wrong answer */
+        .option.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.15);
+            animation: shake 0.5s ease;
+            box-shadow: 0 0 0 1px var(--danger), 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .option.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .option.wrong .option-text {
+            color: #f87171;
+            font-weight: 700;
+        }
+
+        .option.wrong .option-icon {
+            opacity: 1;
+            transform: scale(1);
+            color: var(--danger);
+            font-size: 1.4rem;
+        }
+
+        /* Unselected correct answer (when user picked wrong) */
+        .options-container:has(.option.wrong) .option.correct:not(.wrong) {
+            background: rgba(16, 185, 129, 0.25);
+            border-width: 3px;
+        }
+
+        .options-container:has(.option.wrong) .option.correct:not(.wrong) .option-text {
+            color: #6ee7b7;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        /* Explanation */
+        .explanation {
+            margin-top: 24px;
+            padding: 24px;
+            background: rgba(99, 102, 241, 0.12);
+            border-radius: 16px;
+            border-right: 5px solid var(--primary);
+            display: none;
+            animation: fadeIn 0.4s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: 800;
+            color: #a5b4fc;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+
+        .explanation-title i {
+            font-size: 1.2rem;
+            color: var(--primary-light);
+        }
+
+        .explanation-text {
+            color: #e2e8f0;
+            line-height: 1.8;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 14px;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--dark-card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-card);
+            border-color: var(--primary-light);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Question navigator dots */
+        .question-navigator {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 400px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--dark-card-2);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot:hover {
+            background: var(--primary-light);
+            transform: scale(1.3);
+        }
+
+        .nav-dot.current {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+            transform: scale(1.2);
+        }
+
+        .nav-dot.answered {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .nav-dot.answered-wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Score display */
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--dark-card-2);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .score-correct {
+            color: var(--success);
+        }
+
+        .score-wrong {
+            color: var(--danger);
+        }
+
+        /* Results screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+            padding: 48px 32px;
+        }
+
+        .results-screen.show {
+            display: block;
+            animation: slideIn 0.6s ease;
+        }
+
+        .result-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            position: relative;
+        }
+
+        .result-icon::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-icon.excellent {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .result-icon.excellent::before {
+            border-top-color: var(--success);
+            border-right-color: var(--success);
+        }
+
+        .result-icon.good {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .result-icon.good::before {
+            border-top-color: var(--warning);
+            border-right-color: var(--warning);
+        }
+
+        .result-icon.needs-work {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .result-icon.needs-work::before {
+            border-top-color: var(--danger);
+            border-right-color: var(--danger);
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .result-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .result-message {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            background: var(--dark-card-2);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-correct .stat-value { color: var(--success); }
+        .stat-wrong .stat-value { color: var(--danger); }
+        .stat-total .stat-value { color: var(--primary-light); }
+
+        /* Review section */
+        .review-section {
+            margin-top: 32px;
+            text-align: right;
+        }
+
+        .review-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .review-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--dark-card-2);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .review-item:hover {
+            border-color: var(--primary-light);
+            transform: translateX(-4px);
+        }
+
+        .review-status {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .review-status.correct { background: var(--success-light); color: var(--success); }
+        .review-status.wrong { background: var(--danger-light); color: var(--danger); }
+
+        .review-q-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .review-answer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Start screen */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .start-screen.hide {
+            display: none;
+        }
+
+        .start-logo {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-1);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-glow);
+            animation: float-logo 3s ease-in-out infinite;
+        }
+
+        @keyframes float-logo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .start-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .start-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .start-info {
+            display: flex;
+            gap: 24px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .info-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--dark-card-2);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .info-badge i {
+            color: var(--primary-light);
+        }
+
+        .start-btn {
+            padding: 18px 48px;
+            font-size: 1.1rem;
+            margin-top: 16px;
+        }
+
+        /* Category filter */
+        .category-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            background: var(--dark-card-2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-muted);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-light);
+            color: var(--text);
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 16px;
+            }
+
+            .progress-container {
+                max-width: 100%;
+                margin: 0;
+                width: 100%;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                padding: 14px 16px;
+            }
+
+            .result-score {
+                font-size: 3rem;
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .start-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 3s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-card-2);
+            border-radius: 100px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-logo">
+            <i class="fas fa-tooth"></i>
+        </div>
+        <h1 class="start-title">بنك أسئلة التركيبات الثابتة</h1>
+        <p class="start-subtitle">Fixed Prosthodontics Question Bank</p>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">اختبر معرفتك في تركيبات الأسنان الثابتة</p>
+
+        <div class="start-info">
+            <div class="info-badge">
+                <i class="fas fa-question-circle"></i>
+                <span>176 سؤال</span>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-clock"></i>
+                <span>بدون وقت محدد</span>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-redo"></i>
+                <span>إعادة الاختبار متاحة</span>
+            </div>
+        </div>
+
+        <div class="category-filter" id="categoryFilter">
+            <div class="filter-chip active" data-category="all">الكل</div>
+        </div>
+
+        <button class="btn btn-primary start-btn" onclick="startQuiz()">
+            <i class="fas fa-play"></i>
+            ابدأ الاختبار
+        </button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Fixed Prosthodontics</div>
+                    <div class="logo-sub">بنك الأسئلة التفاعلي</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progressText">السؤال 1 من 176</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="score-display">
+                <span class="score-correct"><i class="fas fa-check"></i> <span id="scoreCorrect">0</span></span>
+                <span style="color: var(--text-dim);">|</span>
+                <span class="score-wrong"><i class="fas fa-times"></i> <span id="scoreWrong">0</span></span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <div class="glass-card question-card" id="questionCard">
+                <!-- Question content injected by JS -->
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>
+                    <i class="fas fa-arrow-right"></i>
+                    السابق
+                </button>
+
+                <div class="question-navigator" id="questionNavigator">
+                    <!-- Dots injected by JS -->
+                </div>
+
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                    التالي
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="results-screen" id="resultsScreen">
+        <div class="glass-card" style="padding: 48px 32px;">
+            <div class="result-icon" id="resultIcon">
+                <i class="fas fa-trophy"></i>
+            </div>
+
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-label" id="resultLabel">نتيجتك</div>
+            <div class="result-message" id="resultMessage">رسالة النتيجة</div>
+
+            <div class="result-stats">
+                <div class="stat-card stat-correct">
+                    <div class="stat-value" id="statCorrect">0</div>
+                    <div class="stat-label">صحيحة</div>
+                </div>
+                <div class="stat-card stat-wrong">
+                    <div class="stat-value" id="statWrong">0</div>
+                    <div class="stat-label">خاطئة</div>
+                </div>
+                <div class="stat-card stat-total">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">الإجمالي</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i>
+                    إعادة الاختبار
+                </button>
+                <button class="btn btn-secondary" onclick="reviewQuiz()">
+                    <i class="fas fa-eye"></i>
+                    مراجعة الأخطاء
+                </button>
+            </div>
+
+            <div class="review-section" id="reviewSection" style="display: none;">
+                <div class="review-title">مراجعة الإجابات</div>
+                <div id="reviewList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const allQuestions = [{"id": 1, "question": "Which of the following is NOT a major subgroup of dental implants?", "options": {"A": "Subperiosteal", "B": "Transosteal", "C": "Endosteal", "D": "Supraosteal"}, "answer": "D", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 2, "question": "Endosteal dental implants are most commonly used for:", "options": {"A": "Completely edentulous patients", "B": "Partially edentulous patients", "C": "Patients with severe bone loss", "D": "Pediatric patients"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 3, "question": "The Brånemark system is credited with setting the precedent for:", "options": {"A": "Immediate loading protocols", "B": "Atraumatic implant placement and delayed loading", "C": "Blade implants", "D": "Subperiosteal implants"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 4, "question": "The recommended minimum distance between adjacent implants is:", "options": {"A": "1.0mm", "B": "2.0mm", "C": "3.0mm", "D": "5.0mm"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 5, "question": "Which bone quality classification represents mainly cortical plate compact bone?", "options": {"A": "D1", "B": "D2", "C": "D3", "D": "D4"}, "answer": "A", "type": "mcq", "category": "General"}, {"id": 6, "question": "The recommended healing time for implants in the maxilla is:", "options": {"A": "2months", "B": "3months", "C": "4months", "D": "6months"}, "answer": "D", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 7, "question": "The Hounsfield scale is used to describe:", "options": {"A": "Bone density", "B": "Implant torque", "C": "Crown fit", "D": "Cement thickness"}, "answer": "A", "type": "mcq", "category": "General"}, {"id": 8, "question": "Which type of implant is designed to immediately project through mucosa into the oral cavity?", "options": {"A": "Two-stage implant", "B": "One-stage implant", "C": "Subperiosteal implant", "D": "Transosteal implant"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 9, "question": "The ideal distance from the implant apex to the inferior alveolar canal should be at least:", "options": {"A": "1.0mm", "B": "2.0mm", "C": "3.0mm", "D": "5.0mm"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 10, "question": "Which imaging modality is considered the best initial image for implant planning?", "options": {"A": "CT scan", "B": "CBCT", "C": "Panoramic radiograph", "D": "Periapical radiograph"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 11, "question": "The minimum recommended distance between implant and adjacent natural tooth is:", "options": {"A": "0.5mm", "B": "1.0mm", "C": "1.5mm", "D": "2.0mm"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 12, "question": "Blade implants are also known as:", "options": {"A": "Root form implants", "B": "Plate form implants", "C": "Subperiosteal implants", "D": "Transosteal implants"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 13, "question": "The recommended minimum horizontal bone dimension for implant placement is:", "options": {"A": "4mm", "B": "5mm", "C": "6mm", "D": "8mm"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 14, "question": "Which is a contraindication for dental implants according to the NIH Consensus Conference?", "options": {"A": "Poor oral hygiene", "B": "Age over 60years", "C": "Smoking", "D": "Diabetes mellitus"}, "answer": "A", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 15, "question": "The apical extent of the implant should ideally engage which type of bone?", "options": {"A": "Cancellous bone Cancellous bone", "B": "Cortical bone", "C": "Trabecular bone", "D": "Marrow space"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 16, "question": "The recommended integration time in the anterior part of the mandible is:", "options": {"A": "2months 2months", "B": "3months", "C": "4months", "D": "6months"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 17, "question": "CT technology for implant planning has the disadvantage of:", "options": {"A": "Poor image quality", "B": "High radiation exposure and cost", "C": "Inability to show bone width", "D": "Inability to show sinus location"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 18, "question": "Which type of impression coping is used for divergent implants?", "options": {"A": "Transfer coping", "B": "Pickup/open tray coping", "C": "Closed tray coping", "D": "Abutment coping"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 19, "question": "Cement-retained implant crowns have the advantage of:", "options": {"A": "Better retrievability", "B": "Easier removal", "C": "Simplicity and lower cost", "D": "Better screw access"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 20, "question": "The antirotational feature in implants is important for:", "options": {"A": "Bone integration", "B": "Preventing screw loosening", "C": "Soft tissue healing", "D": "Reducing inflammation"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 21, "question": "UCLA abutment refers to:", "options": {"A": "A type of healing cap", "B": "A nonsegmented implant crown", "C": "A surgical guide", "D": "A torque wrench"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 22, "question": "The recommended distance between interdental bone and contact point for papilla presence is:", "options": {"A": "Less than 3mm", "B": "Less than 5mm", "C": "More than 8mm", "D": "Between 5-7mm"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 23, "question": "Which material is commonly used for implant abutments in the esthetic zone?", "options": {"A": "Stainless steel", "B": "Zirconia", "C": "Gold alloy", "D": "Amalgam"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 24, "question": "The primary complication with dental implant therapy is:", "options": {"A": "Implant fracture", "B": "Bone loss around the implant", "C": "Abutment loosening", "D": "Cement failure"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 25, "question": "Any bone loss exceeding _____per year is cause for concern:", "options": {"A": "0.1mm", "B": "0.2mm", "C": "0.5mm", "D": "1.0mm"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 26, "question": "Which cement is recommended for cement-retained implant crowns to allow retrievability?", "options": {"A": "Zinc phosphate", "B": "Glass ionomer", "C": "Interim cement", "D": "Resin cement"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 27, "question": "The crown-to-implant ratio is more favorable when the crown is:", "options": {"A": "Long", "B": "Short", "C": "Wide", "D": "Narrow"}, "answer": "B", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 28, "question": "Which type of implants are considered state-of-the-art?", "options": {"A": "Blade implants", "B": "Subperiosteal implants", "C": "Root-form implants", "D": "Transosteal implants"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 29, "question": "The minimum recommended distance from implant to mental foramen is:", "options": {"A": "2mm", "B": "3mm", "C": "4mm", "D": "5mm 5mm"}, "answer": "D", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 30, "question": "Which factor is NOT associated with implant bone loss?", "options": {"A": "Excessive occlusal forces", "B": "Poor oral hygiene", "C": "Implant size and shape", "D": "Increased fluoride exposure"}, "answer": "D", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 31, "question": "Which type of retainer is classified as intra-radicular?", "options": {"A": "Full coverage crown", "B": "Partial coverage crown", "C": "Post crown", "D": "Inlay"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 32, "question": "Full coverage retainers are indicated in all EXCEPT:", "options": {"A": "Short clinical crown", "B": "High caries index", "C": "Intact tooth with normal anatomy", "D": "Endodontically treated abutment"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 33, "question": "The advantage of partial coverage retainers over full coverage is:", "options": {"A": "More retention More retention", "B": "More strength", "C": "More conservative", "D": "Better for short teeth"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 34, "question": "Which condition contraindicates partial coverage retainers?", "options": {"A": "Intact teeth", "B": "Increased crown length", "C": "High caries index", "D": "Deep cervical abrasion"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 35, "question": "The bending of a fixed partial denture is proportional to:", "options": {"A": "Length2", "B": "Length3", "C": "Thickness2", "D": "Thickness3"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 36, "question": "In a cantilever bridge,which type of retainer is indicated?", "options": {"A": "Partial coverage", "B": "Full coverage", "C": "Resin bonded", "D": "Pinledge"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 37, "question": "The force in the molar region is approximately:", "options": {"A": "85-111N", "B": "133-324N", "C": "200-890N", "D": "225-445N"}, "answer": "C", "type": "mcq", "category": "General"}, {"id": 38, "question": "Monolithic zirconia restorations are known for:", "options": {"A": "Highest esthetics", "B": "Outstanding strength", "C": "Maximum translucency", "D": "Ease of repair"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 39, "question": "The cuspid region is subjected to force of approximately:", "options": {"A": "85-111N", "B": "133-324N", "C": "200-890N", "D": "225-445N"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 40, "question": "Pinledge retainer uses which type of retention?", "options": {"A": "Encirclement", "B": "Post in root canal", "C": "Pins", "D": "Grooves"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 41, "question": "The minimum age for full coverage crowns in young patients is approximately:", "options": {"A": "10-12years", "B": "14-16years", "C": "18-20years", "D": "22-24years"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 42, "question": "Which type of retainer provides the highest esthetics?", "options": {"A": "Full metal crown", "B": "Ceramic crown", "C": "3/4crown", "D": "Pinledge"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 43, "question": "In a pier abutment,which type of retainer is indicated?", "options": {"A": "Partial coverage with grooves", "B": "Full coverage with precision attachment", "C": "Resin bonded", "D": "7/8crown"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 44, "question": "The role of cement in retainers is primarily to:", "options": {"A": "Provide retention", "B": "Seal the space between retainer and abutment", "C": "Increase strength", "D": "Improve esthetics"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 45, "question": "Which condition requires crown lengthening before retainer placement?", "options": {"A": "Short clinical crown", "B": "Thin teeth", "C": "Bell shaped teeth", "D": "Malformed teeth"}, "answer": "A", "type": "mcq", "category": "Retainers"}, {"id": 46, "question": "The anterior region is subjected to force of approximately:", "options": {"A": "85-111N 85-111N", "B": "133-324N", "C": "200-890N", "D": "225-445N"}, "answer": "A", "type": "mcq", "category": "General"}, {"id": 47, "question": "Which is NOT a disadvantage of full coverage retainers?", "options": {"A": "Less conservative", "B": "Poor soft tissue response", "C": "Less retention", "D": "Poor esthetics (full metal)"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 48, "question": "3/4crown retainers are more retentive due to:", "options": {"A": "Full encirclement", "B": "Box shaped grooves", "C": "Post in root canal", "D": "Pins"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 49, "question": "In deep bite cases,which type of retainer is recommended?", "options": {"A": "Partial coverage", "B": "Resin bonded", "C": "Full coverage", "D": "Pinledge"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 50, "question": "Which type of retainer is least conservative?", "options": {"A": "1/2crown", "B": "3/4crown", "C": "Full coverage", "D": "Pinledge"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 51, "question": "Caries represents what percentage of biological failures?", "options": {"A": "16%", "B": "26%", "C": "36%", "D": "46%"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 52, "question": "Which is NOT a cause of cervical hypersensitivity?", "options": {"A": "Gingival recession", "B": "Over gingival retraction", "C": "Excessive occlusal force", "D": "Improper pontic design"}, "answer": "D", "type": "mcq", "category": "General"}, {"id": 53, "question": "Primary occlusal trauma occurs when:", "options": {"A": "Periodontium is healthy", "B": "Periodontium is diseased", "C": "There is excessive bone resorption", "D": "Tooth mobility is severe"}, "answer": "A", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 54, "question": "Which is a mechanical failure in fixed prosthodontics?", "options": {"A": "Caries", "B": "Periodontal breakdown", "C": "Prosthesis fracture", "D": "Pulp injury"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 55, "question": "All ceramic vertical fracture is caused by all EXCEPT:", "options": {"A": "Sharp tooth preparation", "B": "Shoulder finish line with sharp internal line angle", "C": "Insufficient finish line thickness", "D": "Properly restored proximal fracture"}, "answer": "D", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 56, "question": "The coefficient of thermal expansion of metal should be slightly higher than porcelain by:", "options": {"A": "0.5× 10−6", "B": "1× 10−6", "C": "2× 10−6", "D": "3×10 −6"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 57, "question": "Which is a cause of connector fracture?", "options": {"A": "Proper connector size", "B": "No porosity", "C": "Improper soldering techniques", "D": "Proper soldering"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 58, "question": "Esthetic failures include all EXCEPT:", "options": {"A": "Improper shade selection Improper shade selection", "B": "Metal display in partial coverage", "C": "Improper cement shade under laminate", "D": "Connector fracture"}, "answer": "D", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 59, "question": "Recurrent caries at the margin can be detected by:", "options": {"A": "Visual inspection only", "B": "Sharp explorer and bitewing radiograph", "C": "Percussion test", "D": "Thermal test"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 60, "question": "Which is NOT a cause of abutment fracture?", "options": {"A": "Recurrent caries", "B": "Over reduction", "C": "Proper occlusal forces", "D": "Heavy occlusal forces Heavy occlusal forces"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 61, "question": "Perforation into the bifurcation area usually requires:", "options": {"A": "MTA restoration", "B": "RCT", "C": "Extraction", "D": "Periodontal surgery"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 62, "question": "Which type of post shows similar modulus of elasticity to dentin?", "options": {"A": "Cast post", "B": "Fiber post", "C": "Prefabricated metal post", "D": "Zirconia post"}, "answer": "B", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 63, "question": "Trauma to abutment can be caused by all EXCEPT:", "options": {"A": "Improper soldering Improper soldering", "B": "Proper path of insertion", "C": "Absence of provisional", "D": "Slight movement of teeth after impression"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 64, "question": "Perforation into the periodontal ligament requires:", "options": {"A": "MTA restoration MTA restoration", "B": "Periodontal surgery and MTA", "C": "Extraction", "D": "RCT only"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 65, "question": "Which is NOT a cause of all ceramic fracture?", "options": {"A": "Sharp tooth preparation Sharp tooth preparation", "B": "Insufficient finish line thickness", "C": "Proper cementation technique", "D": "Over occlusal reduction"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 66, "question": "Which is a cause of veneering fracture in PFM restorations?", "options": {"A": "Matching coefficient of thermal expansion Matching coefficient of thermal expansion", "B": "Chemical bond between porcelain and metal", "C": "Improper metal framework design", "D": "Proper sandblasting"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 67, "question": "Occlusal perforation leads to:", "options": {"A": "Increased retention", "B": "Cement dissolution", "C": "Improved esthetics", "D": "Better occlusion"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 68, "question": "Which is NOT a sign of periodontal breakdown?", "options": {"A": "Redness and swelling", "B": "Periodontal pocket formation", "C": "Increased tooth stiffness", "D": "Mobility of abutment"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 69, "question": "Loss of retention can be caused by all EXCEPT:", "options": {"A": "Over convergence", "B": "Over occlusal reduction", "C": "Proper prosthesis design", "D": "Short post preparation"}, "answer": "C", "type": "mcq", "category": "General"}, {"id": 70, "question": "Which is an esthetic failure?", "options": {"A": "Improper connector size", "B": "Porosity", "C": "Improper golden proportion", "D": "Improper soldering"}, "answer": "C", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 71, "question": "The first post-cementation appointment should be after:", "options": {"A": "1-3days", "B": "7-10days", "C": "2-3weeks", "D": "1month"}, "answer": "B", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 72, "question": "Diabetic patients need follow-up appointments every:", "options": {"A": "1month 1month", "B": "2months", "C": "3months", "D": "6months"}, "answer": "C", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 73, "question": "Regular radiographic follow-up should be done at intervals of:", "options": {"A": "3months 3months", "B": "6months", "C": "1year", "D": "2years"}, "answer": "C", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 74, "question": "Which instrument should be used for calculus removal around implants?", "options": {"A": "Metal scaler", "B": "Ultrasonic scaler", "C": "Plastic scaler", "D": "Diamond bur"}, "answer": "C", "type": "mcq", "category": "Implant Supported FPD"}, {"id": 75, "question": "Chlorhexidine gluconate 0.2%acts as:", "options": {"A": "Analgesic", "B": "Anti-plaque agent", "C": "Antibiotic", "D": "Anti-inflammatory"}, "answer": "B", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 76, "question": "Calculus removal around resin bonded bridges should be done with:", "options": {"A": "Ultrasonic scalers Ultrasonic scalers", "B": "Hand instruments", "C": "Rotary instruments", "D": "Laser"}, "answer": "B", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 77, "question": "A toothbrush can clean subgingivally up to:", "options": {"A": "0.2mm", "B": "0.5mm", "C": "1.0mm", "D": "2.0mm"}, "answer": "B", "type": "mcq", "category": "Esthetic & Periodontal"}, {"id": 78, "question": "Dental floss can clean subgingivally up to:", "options": {"A": "1.0mm", "B": "1.5mm", "C": "2.5mm", "D": "3.5mm"}, "answer": "C", "type": "mcq", "category": "Esthetic & Periodontal"}, {"id": 79, "question": "Mouth rinses with chlorhexidine are used as:", "options": {"A": "Pain reliever", "B": "Anti-plaque agents", "C": "Whitening agents", "D": "Desensitizing agents"}, "answer": "B", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 80, "question": "Super floss consists of all EXCEPT:", "options": {"A": "Stiff segment for threading", "B": "Large diameter filament brush", "C": "Conventional waxed floss", "D": "Conventional unwaxed floss"}, "answer": "C", "type": "mcq", "category": "General"}, {"id": 81, "question": "Which is a conservative method of crown removal?", "options": {"A": "Crown splitting", "B": "Ultrasonic", "C": "Drilling through porcelain", "D": "Metalift system"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 82, "question": "The Richwill FPD remover uses:", "options": {"A": "Ultrasonic energy", "B": "Thermoplastic adhesive resin", "C": "Spring loaded force", "D": "Air pressure"}, "answer": "B", "type": "mcq", "category": "Crown & Bridge Removal"}, {"id": 83, "question": "The CORONA Flex FPD remover uses:", "options": {"A": "Ultrasonic energy", "B": "Thermoplastic resin", "C": "Air-driven device", "D": "Sliding hammer"}, "answer": "C", "type": "mcq", "category": "General"}, {"id": 84, "question": "The Metalift System is classified as:", "options": {"A": "Conservative method", "B": "Semi-conservative method", "C": "Destructive method", "D": "Non-invasive method"}, "answer": "B", "type": "mcq", "category": "Crown & Bridge Removal"}, {"id": 85, "question": "Crown splitting is classified as:", "options": {"A": "Conservative method", "B": "Semi-conservative method", "C": "Destructive method", "D": "Preventive method"}, "answer": "C", "type": "mcq", "category": "Retainers"}, {"id": 86, "question": "Intraoral porcelain repair requires all EXCEPT:", "options": {"A": "Beveling the fractured surface", "B": "Etching with phosphoric acid", "C": "Applying silane coupling agent", "D": "Gold foil placement"}, "answer": "D", "type": "mcq", "category": "Crown & Bridge Removal"}, {"id": 87, "question": "Which is NOT a cause for crown removal?", "options": {"A": "Biological failure", "B": "Mechanical failure", "C": "Esthetic failure", "D": "Successful treatment"}, "answer": "D", "type": "mcq", "category": "Retainers"}, {"id": 88, "question": "The Wamkey System uses:", "options": {"A": "Ultrasonic energy", "B": "Oval shaped keys", "C": "Thermoplastic resin", "D": "Air pressure"}, "answer": "B", "type": "mcq", "category": "Crown & Bridge Removal"}, {"id": 89, "question": "The Kline System is similar to:", "options": {"A": "Richwill remover", "B": "Metalift system", "C": "CORONA flex", "D": "Ultrasonic"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 90, "question": "In porcelain repair,beveling the fractured surface serves to:", "options": {"A": "Reduce surface area", "B": "Increase surface area for bonding", "C": "Remove sound enamel", "D": "Smooth the surface"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 91, "question": "Waxing sleeve becomes part of:", "options": {"A": "Impression", "B": "Prosthesis", "C": "Surgical guide", "D": "Healing abutment"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 116, "question": "The first ceramic crowns were made by:", "options": {"A": "Weinstein", "B": "Land", "C": "Duchateau", "D": "Brånemark"}, "answer": "B", "type": "mcq", "category": "Retainers"}, {"id": 117, "question": "Leucite was introduced in ceramics to:", "options": {"A": "Improve esthetics", "B": "Match thermal expansion with metal", "C": "Increase translucency", "D": "Reduce cost"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 118, "question": "Which ceramic system has the highest strength?", "options": {"A": "Feldspathic porcelain Feldspathic porcelain", "B": "Leucite-reinforced", "C": "Zirconia", "D": "Lithium disilicate"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 119, "question": "IPS e.max is classified as:", "options": {"A": "Feldspathic ceramic", "B": "Lithium disilicate ceramic", "C": "Zirconia ceramic", "D": "Leucite ceramic"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 120, "question": "Slip casting is used for:", "options": {"A": "Feldspathic porcelain Feldspathic porcelain", "B": "Leucite-reinforced", "C": "In-Ceram systems", "D": "Zirconia"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 121, "question": "CAD/CAM stands for:", "options": {"A": "Computer-Aided Design/C Computer-Aided Design/Computer-Aided Milling", "B": "Computer-Aided Design/Computer-Assisted Manufacture", "C": "Computer-Aided Dentistry/Computer-Assisted Milling", "D": "Ceramic-Aided Design/Computer-Assisted Manufacture"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 122, "question": "Cerec system is classified as:", "options": {"A": "Copy milling system", "B": "Chair-side CAD/CAM system", "C": "Heat-pressed system", "D": "Slip casting system"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 123, "question": "The Captek system uses:", "options": {"A": "Zirconia framework", "B": "Metal-impregnated wax sheets", "C": "Lithium disilicate", "D": "Leucite-reinforced"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 124, "question": "Hydrofluoric acid etching time for feldspathic porcelain is typically:", "options": {"A": "30seconds", "B": "1minute", "C": "5minutes", "D": "10minutes"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 125, "question": "Zirconia blocks are milled at larger dimension to compensate for:", "options": {"A": "Machining errors", "B": "Sintering shrinkage (20-25%)", "C": "Wear during use", "D": "Color changes"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 126, "question": "In-Ceram Zirconia has strength of approximately:", "options": {"A": "350MPa 350MPa", "B": "500MPa", "C": "700MPa", "D": "1000MPa"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 127, "question": "Which ceramic material is NOT indicated for laminate veneers?", "options": {"A": "Feldspathic porcelain", "B": "Leucite-reinforced", "C": "Zirconia monolithic", "D": "Lithium disilicate"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 128, "question": "Stress corrosion in ceramics is caused by:", "options": {"A": "Heat", "B": "Moisture", "C": "Light", "D": "Pressure"}, "answer": "B", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 129, "question": "The VITA Mark II block is made from:", "options": {"A": "Zirconia", "B": "Lithium disilicate", "C": "Feldspathic ceramic", "D": "Alumina"}, "answer": "C", "type": "mcq", "category": "General"}, {"id": 130, "question": "Monolithic zirconia restorations:", "options": {"A": "Require veneering", "B": "Are only for anterior teeth", "C": "Have no veneering layer", "D": "Are less strong than layered zirconia"}, "answer": "C", "type": "mcq", "category": "All Ceramic Restoration"}, {"id": 131, "question": "Rochette bridge uses:", "options": {"A": "Chemical bonding only", "B": "Perforations for mechanical retention", "C": "Etched cast retainers", "D": "Salt crystals"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 132, "question": "Maryland bridge uses:", "options": {"A": "Perforations", "B": "Electrolytic etching", "C": "Salt crystals", "D": "Mesh pattern"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 133, "question": "Virginia bridge uses:", "options": {"A": "Electrolytic etching", "B": "Perforations", "C": "Salt crystals", "D": "Chemical bonding"}, "answer": "C", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 134, "question": "Rocatec system uses:", "options": {"A": "Tin plating", "B": "Silica coating through abrasion", "C": "Electrolytic etching", "D": "Salt crystals"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 135, "question": "In anterior resin bonded bridge,reduction should stop:", "options": {"A": "At the incisal edge", "B": "1.5-2mm before incisal edge", "C": "At the gingival margin", "D": "At the contact point"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 136, "question": "Posterior resin bonded bridge requires _____wrap around:", "options": {"A": "90°", "B": "120°", "C": "180°", "D": "360° 360°"}, "answer": "C", "type": "mcq", "category": "Post Prosthetic Care"}, {"id": 137, "question": "Tin plating is used primarily with:", "options": {"A": "Non-precious alloys", "B": "Precious alloys", "C": "All alloys", "D": "Ceramics"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 138, "question": "Silicoater technique involves:", "options": {"A": "Electrolytic etching", "B": "Flame application of silica-carbon layer", "C": "Salt crystals", "D": "Perforations"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 139, "question": "Cojet system uses:", "options": {"A": "Tin plating", "B": "Air abrasion with silica-modified alumina", "C": "Electrolytic etching", "D": "Heat treatment"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 140, "question": "The recommended occlusal rest depth in posterior resin bonded bridge is:", "options": {"A": "0.5mm", "B": "1mm", "C": "1.5mm", "D": "2mm"}, "answer": "B", "type": "mcq", "category": "Failures in Fixed Prosthodontics"}, {"id": 141, "question": "Duralingual system uses:", "options": {"A": "Perforations", "B": "Cast mesh pattern", "C": "Salt crystals", "D": "Electrolytic etching"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 142, "question": "In anterior resin bonded bridge,the metal framework extends proximally to:", "options": {"A": "The contact point", "B": "180°wrap around", "C": "The incisal edge", "D": "The lingual surface only"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 143, "question": "Heating of gold alloys at 400°C for 3-5minutes increases bond with:", "options": {"A": "Zinc phosphate cement", "B": "4-META adhesive resin", "C": "Glass ionomer", "D": "Polycarboxylate cement"}, "answer": "B", "type": "mcq", "category": "General"}, {"id": 144, "question": "The lingual reduction for anterior resin bonded bridge should be:", "options": {"A": "0.2-0.3mm", "B": "0.6-0.8mm", "C": "1.0-1.2mm", "D": "1.5-2.0mm"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 145, "question": "Etching of enamel for resin bonded bridge uses:", "options": {"A": "10%phosphoric acid for 60seconds", "B": "37-40%phosphoric acid for 60seconds", "C": "10%hydrofluoric acid for 60seconds", "D": "37%phosphoric acid for 15seconds"}, "answer": "B", "type": "mcq", "category": "Resin Bonded FPD"}, {"id": 146, "question": "The amount of facial reduction for porcelain laminate veneer is:", "options": {"A": "0.1-0.2mm", "B": "0.3-0.5mm", "C": "0.5-0.7mm", "D": "1.0-1.5mm"}, "answer": "C", "type": "mcq", "category": "Porcelain Laminate Veneers"}, {"id": 147, "question": "The recommended finish line for porcelain laminate veneer is:", "options": {"A": "Feather edge", "B": "Long chamfer", "C": "Shoulder", "D": "Bevel"}, "answer": "B", "type": "mcq", "category": "Porcelain Laminate Veneers"}, {"id": 148, "question": "Which is an indication for porcelain laminate veneers?", "options": {"A": "Bruxism", "B": "Short teeth", "C": "Diastema closure", "D": "Insufficient enamel"}, "answer": "C", "type": "mcq", "category": "Porcelain Laminate Veneers"}, {"id": 149, "question": "The incisal reduction for porcelain laminate veneer is approximately:", "options": {"A": "0.5mm", "B": "1.0mm", "C": "1.5-2.0mm", "D": "2.5-3.0mm"}, "answer": "C", "type": "mcq", "category": "Porcelain Laminate Veneers"}, {"id": 150, "question": "The try-in of porcelain veneers should be done with:", "options": {"A": "Water only", "B": "Glycerin,water,or try-in paste", "C": "Permanent cement", "D": "Temporary cement"}, "answer": "B", "type": "mcq", "category": "Porcelain Laminate Veneers"}, {"id": 201, "question": "Subperiosteal implants are primarily designed for partially edentulous patients.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Implant Supported FPD"}, {"id": 202, "question": "Two-stage implants require two surgical procedures for placement.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Implant Supported FPD"}, {"id": 203, "question": "The Brånemark system originally reported a 15-year success rate of 91%in the mandible.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "General"}, {"id": 204, "question": "Blade implants have a more favorable failure pattern than root-form implants because they affect a smaller area.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Implant Supported FPD"}, {"id": 205, "question": "The recommended integration time for implants in the maxilla is 3months.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Implant Supported FPD"}, {"id": 206, "question": "Panoramic radiographs have uniform magnification with no need for correction markers.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 207, "question": "A minimum of 10mm of vertical bone dimension is ideal for implant placement.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Implant Supported FPD"}, {"id": 208, "question": "Implants can be placed 1.0mm from the periodontal ligament of adjacent natural teeth.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Implant Supported FPD"}, {"id": 209, "question": "Bone sounding is performed without local anesthesia.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 210, "question": "Cement-retained implant crowns are always more retrievable than screw-retained crowns.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Implant Supported FPD"}, {"id": 211, "question": "Full coverage retainers are more conservative than partial coverage retainers.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Retainers"}, {"id": 212, "question": "Pinledge retainers use pins for retention.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Retainers"}, {"id": 213, "question": "The primary role of cement in retainers is to provide retention.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Retainers"}, {"id": 214, "question": "In cantilever bridges,full coverage retainers are indicated.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Retainers"}, {"id": 215, "question": "The cuspid region is subjected to higher forces than the molar region.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 216, "question": "Caries represents 46%of biological failures.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Failures in Fixed Prosthodontics"}, {"id": 217, "question": "Primary occlusal trauma occurs on periodontally sound abutments.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Failures in Fixed Prosthodontics"}, {"id": 218, "question": "Fiber posts show similar modulus of elasticity to dentin.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Post Prosthetic Care"}, {"id": 219, "question": "Perforation into the bifurcation area can be restored with MTA.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Failures in Fixed Prosthodontics"}, {"id": 220, "question": "The coefficient of thermal expansion of metal should be slightly lower than porcelain.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 221, "question": "The first post-cementation appointment should be after 7-10days.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Post Prosthetic Care"}, {"id": 222, "question": "Diabetic patients need recall appointments every 6months.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 223, "question": "Metal scalers can be used for calculus removal around implants.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Implant Supported FPD"}, {"id": 224, "question": "A toothbrush can clean up to 2.5mm subgingivally.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 225, "question": "Chlorhexidine gluconate 0.2%is used as an anti-plaque agent.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Post Prosthetic Care"}, {"id": 226, "question": "Ultrasonic removal is classified as a destructive method.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Crown & Bridge Removal"}, {"id": 227, "question": "The Richwill FPD remover uses thermoplastic adhesive resin.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Crown & Bridge Removal"}, {"id": 228, "question": "The CORONA Flex FPD remover is an air-driven device.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "General"}, {"id": 229, "question": "Crown splitting is a conservative method of crown removal.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Retainers"}, {"id": 230, "question": "Silane coupling agent is used in porcelain repair to improve bonding.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Crown & Bridge Removal"}, {"id": 231, "question": "The biologic width consists of 2mm of connective tissue and 2mm of epithelial adhesion.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 232, "question": "Supragingival margins provide the healthiest gingival response.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 233, "question": "Thin gingival biotype is characterized by thick marginal bone.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 234, "question": "Rotational forces are the most harmful to the periodontium.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "General"}, {"id": 235, "question": "A distance of less than 5mm from bone to contact point usually results in presence of papilla.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "General"}, {"id": 236, "question": "The golden proportion in dentistry is approximately 1.618:1.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 237, "question": "The ideal height-to-width ratio for maxillary incisors is approximately 50%.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 238, "question": "The maxillary canine has less color intensity than the incisors.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "General"}, {"id": 239, "question": "Northern daylight around noon is considered the best light source for shade selection.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 240, "question": "Translucency is highest in the cervical area of teeth.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Esthetic & Periodontal"}, {"id": 241, "question": "Leucite helps match thermal expansion between ceramic and metal.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "All Ceramic Restoration"}, {"id": 242, "question": "Zirconia has the lowest strength among all ceramic systems.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "All Ceramic Restoration"}, {"id": 243, "question": "Hydrofluoric acid etching is recommended for zirconia ceramics.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "All Ceramic Restoration"}, {"id": 244, "question": "IPS e.max is a lithium disilicate ceramic.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "All Ceramic Restoration"}, {"id": 245, "question": "The Cerec system is a chair-side CAD/CAM system.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "All Ceramic Restoration"}, {"id": 246, "question": "Rochette bridges use electrolytic etching for retention.", "options": {"A": "True", "B": "False"}, "answer": "B", "type": "tf", "category": "Resin Bonded FPD"}, {"id": 247, "question": "Maryland bridges use electrolytic etching for retention.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Resin Bonded FPD"}, {"id": 248, "question": "Virginia bridges use salt crystals for mechanical retention.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Resin Bonded FPD"}, {"id": 249, "question": "The Rocatec system uses silica coating through abrasion.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "General"}, {"id": 250, "question": "In anterior resin bonded bridges,the framework should extend to 180°wrap around.", "options": {"A": "True", "B": "False"}, "answer": "A", "type": "tf", "category": "Resin Bonded FPD"}];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let answered = {};
+        let correctCount = 0;
+        let wrongCount = 0;
+        let selectedCategory = 'all';
+
+        // Initialize category filters
+        function initCategories() {
+            const categories = [...new Set(allQuestions.map(q => q.category))];
+            const filterContainer = document.getElementById('categoryFilter');
+
+            categories.forEach(cat => {
+                const chip = document.createElement('div');
+                chip.className = 'filter-chip';
+                chip.dataset.category = cat;
+                chip.textContent = cat;
+                chip.onclick = () => selectCategory(cat, chip);
+                filterContainer.appendChild(chip);
+            });
+        }
+
+        function selectCategory(cat, chip) {
+            selectedCategory = cat;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+        }
+
+        function startQuiz() {
+            // Filter questions by category
+            if (selectedCategory === 'all') {
+                currentQuestions = [...allQuestions];
+            } else {
+                currentQuestions = allQuestions.filter(q => q.category === selectedCategory);
+            }
+
+            // Shuffle questions
+            currentQuestions = shuffleArray(currentQuestions);
+
+            currentIndex = 0;
+            userAnswers = {};
+            answered = {};
+            correctCount = 0;
+            wrongCount = 0;
+
+            document.getElementById('startScreen').classList.add('hide');
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('resultsScreen').classList.remove('show');
+
+            renderQuestion();
+            renderNavigator();
+            updateProgress();
+            updateScore();
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            const card = document.getElementById('questionCard');
+
+            const isAnswered = answered[q.id];
+            const userAnswer = userAnswers[q.id];
+            const isCorrect = userAnswer === q.answer;
+
+            let optionsHTML = '';
+            const optionKeys = ['A', 'B', 'C', 'D'];
+
+            optionKeys.forEach(key => {
+                if (!q.options[key]) return;
+
+                let classes = 'option';
+                let icon = '<i class="fas fa-circle option-icon"></i>';
+
+                if (isAnswered) {
+                    if (key === q.answer) {
+                        classes += ' correct';
+                        icon = '<i class="fas fa-check-circle option-icon"></i>';
+                    } else if (key === userAnswer && !isCorrect) {
+                        classes += ' wrong';
+                        icon = '<i class="fas fa-times-circle option-icon"></i>';
+                    }
+                } else if (key === userAnswer) {
+                    classes += ' selected';
+                    icon = '<i class="fas fa-dot-circle option-icon"></i>';
+                }
+
+                optionsHTML += `
+                    <div class="${classes}" onclick="selectOption('${key}')" data-option="${key}">
+                        <div class="option-letter">${key}</div>
+                        <div class="option-text">${q.options[key]}</div>
+                        ${icon}
+                    </div>
+                `;
+            });
+
+            const typeLabel = q.type === 'tf' ? 'صح/خطأ' : 'اختيار من متعدد';
+
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">${currentIndex + 1}</div>
+                    <div class="question-category">${q.category}</div>
+                    <div class="question-type">${typeLabel}</div>
+                </div>
+                <div class="question-text">${q.question}</div>
+                <div class="options-container">
+                    ${optionsHTML}
+                </div>
+                <div class="explanation ${isAnswered ? 'show' : ''}" id="explanation">
+                    <div class="explanation-title">
+                        <i class="fas fa-lightbulb"></i>
+                        الإجابة الصحيحة: ${q.answer}
+                    </div>
+                    <div class="explanation-text">
+                        ${isAnswered ? (isCorrect ? '✅ إجابة صحيحة! أحسنت!' : '❌ إجابة خاطئة. الإجابة الصحيحة هي ' + q.answer) : ''}
+                    </div>
+                </div>
+            `;
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIndex === currentQuestions.length - 1) {
+                nextBtn.innerHTML = '<i class="fas fa-flag-checkered"></i> إنهاء';
+            } else {
+                nextBtn.innerHTML = 'التالي <i class="fas fa-arrow-left"></i>';
+            }
+
+            updateNavigator();
+        }
+
+        function selectOption(option) {
+            const q = currentQuestions[currentIndex];
+
+            if (answered[q.id]) return; // Already answered
+
+            userAnswers[q.id] = option;
+            answered[q.id] = true;
+
+            const isCorrect = option === q.answer;
+
+            if (isCorrect) {
+                correctCount++;
+            } else {
+                wrongCount++;
+            }
+
+            // Update UI
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                const optKey = opt.dataset.option;
+                opt.classList.remove('selected');
+                opt.style.pointerEvents = 'none'; // Disable clicking after answer
+
+                if (optKey === q.answer) {
+                    opt.classList.add('correct');
+                    opt.querySelector('.option-icon').outerHTML = '<i class="fas fa-check-circle option-icon"></i>';
+                } else if (optKey === option && !isCorrect) {
+                    opt.classList.add('wrong');
+                    opt.querySelector('.option-icon').outerHTML = '<i class="fas fa-times-circle option-icon"></i>';
+                }
+            });
+
+            // Show explanation with clear message
+            document.getElementById('explanation').classList.add('show');
+            const explanationText = document.querySelector('.explanation-text');
+            if (isCorrect) {
+                explanationText.innerHTML = '<span style="color: #34d399; font-weight: 700; font-size: 1.1rem;">✅ إجابة صحيحة! أحسنت!</span>';
+            } else {
+                explanationText.innerHTML = '<span style="color: #f87171; font-weight: 700; font-size: 1.1rem;">❌ إجابة خاطئة</span><br><span style="color: #e2e8f0; margin-top: 8px; display: block;">الإجابة الصحيحة هي: <strong style="color: #34d399; font-size: 1.2rem;">' + q.answer + ') ' + q.options[q.answer] + '</strong></span>';
+            }
+
+            updateScore();
+            updateNavigator();
+
+            // Auto advance after 2 seconds (gave more time to read)
+            if (currentIndex < currentQuestions.length - 1) {
+                setTimeout(() => {
+                    if (answered[q.id]) { // Check still answered
+                        nextQuestion();
+                    }
+                }, 2000);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                updateProgress();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const percent = Math.round((currentIndex / currentQuestions.length) * 100);
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressText').textContent = 
+                `السؤال ${currentIndex + 1} من ${currentQuestions.length}`;
+            document.getElementById('progressPercent').textContent = percent + '%';
+        }
+
+        function updateScore() {
+            document.getElementById('scoreCorrect').textContent = correctCount;
+            document.getElementById('scoreWrong').textContent = wrongCount;
+        }
+
+        function renderNavigator() {
+            const nav = document.getElementById('questionNavigator');
+            nav.innerHTML = '';
+
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'nav-dot';
+                dot.dataset.index = i;
+                dot.onclick = () => {
+                    currentIndex = i;
+                    renderQuestion();
+                    updateProgress();
+                };
+                nav.appendChild(dot);
+            }
+
+            updateNavigator();
+        }
+
+        function updateNavigator() {
+            const dots = document.querySelectorAll('.nav-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.remove('current', 'answered', 'answered-wrong');
+
+                if (i === currentIndex) {
+                    dot.classList.add('current');
+                }
+
+                const q = currentQuestions[i];
+                if (answered[q.id]) {
+                    if (userAnswers[q.id] === q.answer) {
+                        dot.classList.add('answered');
+                    } else {
+                        dot.classList.add('answered-wrong');
+                    }
+                }
+            });
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').classList.add('show');
+
+            const total = currentQuestions.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            document.getElementById('resultScore').textContent = percent + '%';
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statTotal').textContent = total;
+
+            const icon = document.getElementById('resultIcon');
+            const label = document.getElementById('resultLabel');
+            const message = document.getElementById('resultMessage');
+
+            if (percent >= 80) {
+                icon.className = 'result-icon excellent';
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                label.textContent = 'ممتاز! 🎉';
+                message.textContent = 'أداء رائع! لديك معرفة قوية في التركيبات الثابتة';
+                createConfetti();
+            } else if (percent >= 60) {
+                icon.className = 'result-icon good';
+                icon.innerHTML = '<i class="fas fa-star"></i>';
+                label.textContent = 'جيد! 👍';
+                message.textContent = 'أداء جيد، يمكنك تحسينه بالمزيد من المراجعة';
+            } else {
+                icon.className = 'result-icon needs-work';
+                icon.innerHTML = '<i class="fas fa-book-open"></i>';
+                label.textContent = 'يحتاج مراجعة 📚';
+                message.textContent = 'أنصحك بمراجعة المادة وإعادة الاختبار';
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultsScreen').classList.remove('show');
+            document.getElementById('startScreen').classList.remove('hide');
+            document.getElementById('reviewSection').style.display = 'none';
+        }
+
+        function reviewQuiz() {
+            const reviewSection = document.getElementById('reviewSection');
+            const reviewList = document.getElementById('reviewList');
+
+            reviewSection.style.display = 'block';
+            reviewList.innerHTML = '';
+
+            currentQuestions.forEach((q, i) => {
+                if (!answered[q.id]) return;
+
+                const isCorrect = userAnswers[q.id] === q.answer;
+
+                const item = document.createElement('div');
+                item.className = 'review-item';
+                item.innerHTML = `
+                    <div class="review-status ${isCorrect ? 'correct' : 'wrong'}">
+                        <i class="fas fa-${isCorrect ? 'check' : 'times'}"></i>
+                    </div>
+                    <div class="review-q-text">${i + 1}. ${q.question.substring(0, 60)}...</div>
+                    <div class="review-answer">إجابتك: ${userAnswers[q.id]} | الصحيحة: ${q.answer}</div>
+                `;
+                item.onclick = () => {
+                    currentIndex = i;
+                    document.getElementById('resultsScreen').classList.remove('show');
+                    document.getElementById('quizScreen').style.display = 'block';
+                    renderQuestion();
+                    updateProgress();
+                };
+
+                reviewList.appendChild(item);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quizScreen').style.display === 'none') return;
+
+            if (e.key === 'ArrowLeft') {
+                nextQuestion();
+            } else if (e.key === 'ArrowRight') {
+                prevQuestion();
+            } else if (e.key >= '1' && e.key <= '4') {
+                const options = ['A', 'B', 'C', 'D'];
+                selectOption(options[parseInt(e.key) - 1]);
+            }
+        });
+
+        // Initialize
+        initCategories();
+    </script>
+</body>
+</html>
